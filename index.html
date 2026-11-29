@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>K'va Bière</title>
+<meta name="theme-color" content="#b5372a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K'va Bière">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<style>
+html,body{margin:0;height:100%;background:#b5372a;overflow:hidden}
+#app{position:fixed;top:env(safe-area-inset-top);left:0;right:0;bottom:0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#fbf6ef}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#b5372a;color:#fff;font:600 17px system-ui,sans-serif;transition:opacity .3s}
+#splash img{width:140px;height:140px;border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#splash.off{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<iframe id="app" title="K'va Bière Gestion" src="https://script.google.com/macros/s/AKfycbxkni-5ZPqf6VnOvYxU-zh9RTA2oNRolhb_N4_-jgAu_j5A4F-2Yopc1pSE0sldLrUyow/exec" allow="clipboard-write"></iframe>
+<div id="splash"><img src="icon-512.png" alt=""><span>Chargement…</span></div>
+<script>
+document.getElementById('app').addEventListener('load',function(){setTimeout(function(){document.getElementById('splash').classList.add('off')},400)});
+setTimeout(function(){document.getElementById('splash').classList.add('off')},8000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
